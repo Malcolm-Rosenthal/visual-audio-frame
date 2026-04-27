@@ -198,7 +198,7 @@
 
 </div>
 
-<audio id="audio-el" loop="false"></audio>
+<audio id="audio-el"></audio>
 
 <script>
 // ─────────────────────────────────────────────
@@ -230,6 +230,10 @@ function startClip() {
 
   var video = document.getElementById('video-el');
   var audio = document.getElementById('audio-el');
+
+  // Ensure video is truly silent
+  video.muted = true;
+  video.volume = 0;
 
   audio.src = audioSrc;
   audio.volume = 0;
